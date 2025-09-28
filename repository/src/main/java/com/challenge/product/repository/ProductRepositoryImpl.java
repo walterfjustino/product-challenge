@@ -1,12 +1,17 @@
 package com.challenge.product.repository;
 
-import com.challenge.product.dto.ProductDTO;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Repository;
-
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Repository;
+
+import com.challenge.product.dto.ProductDTO;
+import com.challenge.product.exception.NotFoundException;
+import com.challenge.product.exception.ReadFileException;
+
+import lombok.RequiredArgsConstructor;
 
 @Repository
 @RequiredArgsConstructor
@@ -22,9 +27,9 @@ public class ProductRepositoryImpl implements ProductRepository {
       return products.stream()
           .filter(product -> id.equals(product.id()))
           .findFirst()
-          .orElse(null);
-    } catch (IOException | URISyntaxException e) {
-      throw new RuntimeException("Erro ao ler arquivo de produtos", e);
+          .orElseThrow(NotFoundException::new );
+    } catch (IOException | URISyntaxException | ReadFileException ex) {
+      throw new ReadFileException(HttpStatus.INTERNAL_SERVER_ERROR, "Erro ao ler arquivo de produtos", ex);
     }
   }
 
@@ -36,9 +41,9 @@ public class ProductRepositoryImpl implements ProductRepository {
       return products.stream()
           .filter(product -> product.name().toLowerCase().contains(name.toLowerCase()))
           .findFirst()
-          .orElse(null);
-    } catch (IOException | URISyntaxException e) {
-      throw new RuntimeException("Erro ao ler arquivo de produtos", e);
+          .orElseThrow(NotFoundException::new );
+    } catch (IOException | URISyntaxException | ReadFileException ex) {
+      throw new ReadFileException(HttpStatus.INTERNAL_SERVER_ERROR, "Erro ao ler arquivo de produtos", ex);
     }
   }
 
@@ -50,8 +55,8 @@ public class ProductRepositoryImpl implements ProductRepository {
       return products.stream()
           .filter(product -> product.name().toLowerCase().contains(name.toLowerCase()))
           .toList();
-    } catch (IOException | URISyntaxException e) {
-      throw new RuntimeException("Erro ao ler arquivo de produtos", e);
+    } catch (IOException | URISyntaxException | ReadFileException ex) {
+      throw new ReadFileException(HttpStatus.INTERNAL_SERVER_ERROR, "Erro ao ler arquivo de produtos", ex);
     }
   }
 
@@ -59,8 +64,8 @@ public class ProductRepositoryImpl implements ProductRepository {
   public List<ProductDTO> findAll() {
     try {
       return fileUtils.loadGeneratedFile();
-    } catch (IOException | URISyntaxException e) {
-      throw new RuntimeException("Erro ao ler arquivo de produtos", e);
+    } catch (IOException | URISyntaxException | ReadFileException ex) {
+      throw new ReadFileException(HttpStatus.INTERNAL_SERVER_ERROR, "Erro ao ler arquivo de produtos", ex);
     }
   }
 }

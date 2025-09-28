@@ -3,6 +3,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "ProductDetailsApplication",
+      "request": "launch",
+      "mainClass": "com.challenge.product.ProductDetailsApplication",
+      "projectName": "application"
+    },
+    {
+      "type": "java",
       "name": "Debug Spring Boot App",
       "request": "launch",
       "mainClass": "com.challenge.Application",
