@@ -1,0 +1,30 @@
+context-path: products
+
+spring:
+  application:
+    name: product-details
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  connection-timeout: 20000
+  tomcat:
+    accept-count: 1000
+    connection-timeout: 5000
+    keep-alive-timeout: 15000
+    max-keep-alive-requests: 100
+    threads:
+      max: 8
+      min-spare: 2
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+  swagger-ui:
+    disable-swagger-default-url: true
+    enabled: true
+    path: /swagger-ui.html
