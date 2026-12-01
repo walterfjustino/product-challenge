@@ -1,7 +1,7 @@
 ### AUTHENTICATION ###
 integration:
-  user: ${APIGEE_USER}
-  password: ${APIGEE_PSW}
+  user: ${AUTH_USER}
+  password: ${AUTH_PSW}
 
 ### LOGGING ###
 logging:

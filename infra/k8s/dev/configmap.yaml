@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: product-configmap
+  namespace: dev
+data:
+  AUTH_USER: xirofompila
+  AUTH_PSW: adm321
