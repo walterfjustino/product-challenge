@@ -1,0 +1,56 @@
+### AUTHENTICATION ###
+integration:
+  user: ${APIGEE_USER}
+  password: ${APIGEE_PSW}
+
+### LOGGING ###
+logging:
+  level:
+    org:
+      springframework:
+        web:
+          filter:
+            CommonsRequestLoggingFilter: WARN
+        validation: WARN
+        boot:
+          autoconfigure:
+            logging: DEBUG
+            jdbc:
+              DataSourceAutoConfiguration: WARN
+        orm:
+          jpa:
+            LocalContainerEntityManagerFactoryBean: WARN
+      hibernate:
+        validator: TRACE
+    # Nível geral do pacote org.springframework (agrupado para evitar conflito de chaves)
+    "[org.springframework]": WARN
+
+### LIVENESS ###
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+      ### CONTEXT PATH ACTUATOR ###
+      base-path: /
+    jmx:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+      show-components: always
+  health:
+    defaults:
+      enabled: true
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true

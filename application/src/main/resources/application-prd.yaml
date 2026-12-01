@@ -1,0 +1,45 @@
+### APIGEE ###
+integration:
+  user: ${APIGEE_USER}
+  password: ${APIGEE_PSW}
+
+### LOGGING ###
+logging:
+  level:
+    "[org.springframework]": WARN
+    org:
+      springframework:
+        boot:
+          autoconfigure:
+            logging: WARN
+
+### LIVENESS ###
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+      ### CONTEXT PATH ACTUATOR ###
+      base-path: /
+    jmx:
+      exposure:
+        include:
+          - health
+          - info
+          - metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+#### OCULTA ENDPOINTS DO ACTUATOR NO SWAGGER ###
+springdoc:
+  paths-to-exclude:
+    - /health
+    - /health/**
