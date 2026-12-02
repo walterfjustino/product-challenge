@@ -1,9 +1,9 @@
-FROM maven:3-amazoncorretto-21 AS build-env
+FROM maven:3-amazoncorretto-25 AS build-env
 WORKDIR /app
-COPY /Application .
-RUN mvn -B package
+COPY --chown=gradle:gradle . .
+RUN gradle clean build --no-daemon
 
-FROM amazoncorretto:21-alpine
+FROM amazoncorretto:25-alpine
 RUN mkdir -p /var/log/gc /app/tmp && chmod 777 /var/log/gc /app/tmp
 WORKDIR /app
 COPY --from=build-env /app/target/*.jar /app/service.jar
