@@ -1,13 +1,29 @@
-FROM gradle:9.9.2-jdk25 AS build-env
+FROM amazoncorretto:25-alpine AS build-env
 WORKDIR /app
-COPY --chown=gradle:gradle . .
-RUN gradle clean build --no-daemon
+
+COPY gradlew settings.gradle build.gradle ./
+COPY gradle ./gradle
+COPY application/build.gradle ./application/build.gradle
+COPY entities/build.gradle ./entities/build.gradle
+COPY repository/build.gradle ./repository/build.gradle
+COPY usecases/build.gradle ./usecases/build.gradle
+COPY web/build.gradle ./web/build.gradle
+
+RUN chmod +x ./gradlew && ./gradlew dependencies --no-daemon || true
+
+COPY application/src ./application/src
+COPY entities/src ./entities/src
+COPY repository/src ./repository/src
+COPY usecases/src ./usecases/src
+COPY web/src ./web/src
+
+RUN ./gradlew :application:bootJar --no-daemon
 
 FROM amazoncorretto:25-alpine
 RUN mkdir -p /var/log/gc /app/tmp && chmod 777 /var/log/gc /app/tmp
 WORKDIR /app
-COPY --from=build-env /app/target/*.jar /app/service.jar
 
+COPY --from=build-env /app/application/build/libs/application-1.0.0.jar /app/service.jar
 ENV TZ=America/Sao_Paulo
 ENV JAVA_OPTS="-Xms256m \
 -Xmx512m \
