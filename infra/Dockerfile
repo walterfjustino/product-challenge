@@ -4,7 +4,7 @@ WORKDIR /app
 COPY gradlew settings.gradle build.gradle ./
 COPY gradle ./gradle
 COPY application/build.gradle ./application/build.gradle
-COPY entities/build.gradle ./entities/build.gradle
+COPY entities/src/build.gradle ./entities/build.gradle
 COPY repository/build.gradle ./repository/build.gradle
 COPY usecases/build.gradle ./usecases/build.gradle
 COPY web/build.gradle ./web/build.gradle
