@@ -45,4 +45,4 @@ target/
 # Gradle
 .gradle/
 build/
-/entities/build/
+/entities/build/**

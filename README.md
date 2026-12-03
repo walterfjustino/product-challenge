@@ -14,7 +14,7 @@ Esta API permite gerenciar produtos com as seguintes funcionalidades:
 ## 🚀 Como Executar Localmente
 
 ### Pré-requisitos
-- Java 21
+- Java 25
 - Gradle (wrapper incluído no projeto)
 
 ### Executando a Aplicação
