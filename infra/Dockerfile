@@ -1,4 +1,4 @@
-FROM maven:3-amazoncorretto-25 AS build-env
+FROM gradle:9.9.2-jdk25 AS build-env
 WORKDIR /app
 COPY --chown=gradle:gradle . .
 RUN gradle clean build --no-daemon

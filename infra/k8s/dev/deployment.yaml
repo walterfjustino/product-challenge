@@ -17,4 +17,4 @@ spec:
     spec:
       containers:
         - name: product
-          image: walterfjustino/wfj-repository:latest
+          image: walterfjustino/product-challenge:latest
