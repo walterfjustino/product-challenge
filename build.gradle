@@ -1,11 +1,11 @@
 buildscript {
-    ext.spring_boot_version = '3.5.7'
+    ext.spring_boot_version = '4.2.0'
     ext.spring_cloud_version = '2021.0.9'
 }
 
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.5.7'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -58,7 +58,7 @@ subprojects {
         annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
         implementation 'com.fasterxml.jackson.core:jackson-databind'
         implementation 'org.springframework.boot:spring-boot-starter'
-        implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.0'
+        implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
 
         //TESTS
         testImplementation 'org.springframework.boot:spring-boot-starter-test'

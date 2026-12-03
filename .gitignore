@@ -46,3 +46,12 @@ target/
 .gradle/
 build/
 /entities/build/**
+/application/out/
+/repository/out/
+/entities/
+/entities/build/
+/entities/build/classes/
+/entities/build/generated/
+/entities/build/libs/
+/entities/build/tmp/
+/entities/build/resolvedMainClassName
